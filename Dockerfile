@@ -1,10 +1,10 @@
-FROM gcr.io/distroless/java25-debian13:nonroot@sha256:4618e7a1a1f5177222985347e1ffd503076f6be5837b89c8fd02800bd8551bde AS builder
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca AS builder
 # RUN executes as nonroot, which can only write to its home directory.
 WORKDIR /home/nonroot
 COPY target/nanna-*-SNAPSHOT.jar application.jar
 RUN [ "/usr/bin/java", "-Djarmode=tools", "-jar", "application.jar", "extract", "--layers", "--destination", "extracted" ]
 
-FROM gcr.io/distroless/java25-debian13:nonroot@sha256:4618e7a1a1f5177222985347e1ffd503076f6be5837b89c8fd02800bd8551bde
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca
 WORKDIR /deployments
 COPY --from=builder /home/nonroot/extracted/dependencies/ ./
 COPY --from=builder /home/nonroot/extracted/spring-boot-loader/ ./
